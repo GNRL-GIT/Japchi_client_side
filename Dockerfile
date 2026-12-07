@@ -6,8 +6,8 @@ COPY --from=node /usr/local/ /usr/local/
 COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends libicu-dev libpq-dev libzip-dev \
-    && docker-php-ext-install intl opcache pdo_pgsql zip \
+    && apt-get install -y --no-install-recommends libicu-dev libonig-dev libpq-dev libzip-dev \
+    && docker-php-ext-install intl mbstring opcache pdo_pgsql zip \
     && a2enmod headers rewrite \
     && sed -ri 's/^Listen 80$/Listen 10000/' /etc/apache2/ports.conf \
     && rm -rf /var/lib/apt/lists/*
@@ -30,6 +30,7 @@ RUN composer install --no-dev --no-interaction --prefer-dist --optimize-autoload
 ENV APP_ENV=production \
     APP_DEBUG=false \
     LOG_CHANNEL=stderr \
+    DB_CONNECTION=pgsql \
     PORT=10000
 
 EXPOSE 10000

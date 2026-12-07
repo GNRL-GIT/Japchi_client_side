@@ -2,11 +2,12 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Controller;
 use App\Models\Product;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
-class ProductController extends \App\Http\Controllers\Controller
+class ProductController extends Controller
 {
     public function index()
     {
@@ -26,6 +27,7 @@ class ProductController extends \App\Http\Controllers\Controller
             'is_active' => 'boolean',
         ]);
         Product::create($data);
+
         return back();
     }
 
@@ -34,7 +36,7 @@ class ProductController extends \App\Http\Controllers\Controller
         $data = $request->validate([
             'category_id' => 'required|exists:categories,id',
             'name' => 'required|string',
-            'slug' => 'required|string|unique:products,slug,' . $product->id,
+            'slug' => 'required|string|unique:products,slug,'.$product->id,
             'description' => 'nullable|string',
             'price' => 'required|numeric|min:0',
             'stock' => 'required|integer|min:0',
@@ -42,12 +44,14 @@ class ProductController extends \App\Http\Controllers\Controller
             'is_active' => 'boolean',
         ]);
         $product->update($data);
+
         return back();
     }
 
     public function destroy(Product $product)
     {
         $product->delete();
+
         return back();
     }
 }

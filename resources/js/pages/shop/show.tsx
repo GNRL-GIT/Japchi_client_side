@@ -12,7 +12,6 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Label } from '@/components/ui/label';
-import { show as shopShow } from '@/routes/shop';
 import { store as cartStore } from '@/routes/cart';
 
 type Product = {

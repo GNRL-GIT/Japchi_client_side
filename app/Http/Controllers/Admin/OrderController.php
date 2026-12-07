@@ -2,11 +2,12 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Controller;
 use App\Models\Order;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
-class OrderController extends \App\Http\Controllers\Controller
+class OrderController extends Controller
 {
     public function index()
     {
@@ -17,6 +18,7 @@ class OrderController extends \App\Http\Controllers\Controller
     {
         $request->validate(['status' => 'required|string']);
         $order->update(['status' => $request->status]);
+
         return back();
     }
 }
